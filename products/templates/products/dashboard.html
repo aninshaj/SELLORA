@@ -1,0 +1,203 @@
+{% extends "products/base.html" %}
+{% load currency_filters %}
+
+{% block title %}Dashboard · SELLORA{% endblock %}
+
+{% block content %}
+<!-- Compact Welcome Section -->
+<section class="sellora-welcome mb-4">
+  <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+    <div>
+      <h1 class="sellora-page-title">Manage Your Products Smarter</h1>
+      <p class="sellora-page-subtitle">
+        Create, organize and enhance your product listings effortlessly with intelligent assistance.
+      </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+      <a href="{% url 'products:add_product' %}" class="btn btn-sellora">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span>Add New Product</span>
+      </a>
+      <a href="{% url 'products:product_list' %}" class="btn btn-sellora-secondary">
+        <span>View Products</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="sellora-stat-card">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div class="sellora-stat-label">Total Products</div>
+        <span class="sellora-stat-icon icon-navy" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/>
+            <path d="M12 22V12"/>
+          </svg>
+        </span>
+      </div>
+      <div class="sellora-stat-value">{{ total_products }}</div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="sellora-stat-card">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div class="sellora-stat-label">AI-Generated Descriptions</div>
+        <span class="sellora-stat-icon icon-green" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/>
+          </svg>
+        </span>
+      </div>
+      <div class="sellora-stat-value">{{ ai_descriptions_count }}</div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="sellora-stat-card">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div class="sellora-stat-label">AI-Suggested Prices</div>
+        <span class="sellora-stat-icon icon-teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12"/>
+            <path d="M6 8h12"/>
+            <path d="M6 13l8.5 8"/>
+            <path d="M6 13h3a4.5 4.5 0 0 0 0-9"/>
+          </svg>
+        </span>
+      </div>
+      <div class="sellora-stat-value">{{ ai_prices_count }}</div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="sellora-stat-card">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div class="sellora-stat-label">Average Product Price</div>
+        <span class="sellora-stat-icon icon-navy" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="20" x2="12" y2="10"/>
+            <line x1="18" y1="20" x2="18" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="16"/>
+          </svg>
+        </span>
+      </div>
+      <div class="sellora-stat-value text-truncate">
+        {% if avg_price %}{{ avg_price|inr }}{% else %}&#8377;0.00{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Recently Added Products -->
+<section class="sellora-card overflow-hidden">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-4 py-3 border-bottom" style="border-color: var(--sellora-border) !important;">
+    <div>
+      <h2 class="h6 fw-bold mb-0">Recently Added Products</h2>
+      <p class="small mb-0" style="color: var(--sellora-text-muted);">Your latest five listings across all categories.</p>
+    </div>
+    {% if recent_products %}
+      <a href="{% url 'products:product_list' %}" class="btn btn-sellora-secondary btn-sm">
+        <span>View All</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    {% endif %}
+  </div>
+
+  {% if recent_products %}
+    <div class="table-responsive">
+      <table class="table sellora-table">
+        <thead>
+          <tr>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Description Preview</th>
+            <th>Price</th>
+            <th>Date Added</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in recent_products %}
+            <tr>
+              <td>
+                <a href="{% url 'products:product_detail' product.pk %}" class="product-link">
+                  {{ product.product_name }}
+                </a>
+              </td>
+              <td>
+                <span class="badge-category">{{ product.category }}</span>
+              </td>
+              <td style="min-width: 220px; max-width: 340px;">
+                <p class="small mb-1 description-clamp-2" style="color: var(--sellora-text-secondary);">{{ product.description }}</p>
+                {% if product.is_description_ai_generated %}
+                  <span class="badge-ai">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/>
+                    </svg>
+                    AI Generated
+                  </span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="price-text">{{ product.price|inr }}</div>
+                {% if product.is_price_ai_generated %}
+                  <span class="badge-ai mt-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/>
+                    </svg>
+                    AI Suggested
+                  </span>
+                {% endif %}
+              </td>
+              <td class="small text-nowrap" style="color: var(--sellora-text-muted);">
+                {{ product.created_at|date:"d M Y" }}
+              </td>
+              <td class="text-end text-nowrap">
+                <a href="{% url 'products:product_detail' product.pk %}" class="btn-icon-action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <span>View Details</span>
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="sellora-empty">
+      <div class="sellora-empty-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+          <path d="m3.3 7 8.7 5 8.7-5"/>
+          <path d="M12 22V12"/>
+        </svg>
+      </div>
+      <h3 class="h6 fw-bold mb-1">No products yet</h3>
+      <p class="small mb-4 mx-auto" style="color: var(--sellora-text-secondary); max-width: 380px;">
+        Add your first product listing and let SELLORA automatically prepare a polished description and fair selling price.
+      </p>
+      <a href="{% url 'products:add_product' %}" class="btn btn-sellora">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span>Add New Product</span>
+      </a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

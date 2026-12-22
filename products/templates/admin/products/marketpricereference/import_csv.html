@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+
+{% block content %}
+<div style="max-width: 640px;">
+  <p>
+    Upload a CSV file containing verified Indian retail reference prices (INR).
+  </p>
+  <p>
+    <strong>Required columns:</strong> <code>product_name</code>, <code>category</code>, <code>price</code><br>
+    <strong>Optional columns:</strong> <code>brand</code>, <code>model_name</code>, <code>specifications</code>, <code>condition</code> (<code>new</code> / <code>refurbished</code> / <code>used</code>)<br>
+    <strong>Required provenance:</strong> <code>source_note</code> must identify the retailer/source and the date checked.
+  </p>
+
+  <form method="post" enctype="multipart/form-data" style="margin-top: 1.5rem;">
+    {% csrf_token %}
+    <div style="margin-bottom: 1rem;">
+      <label for="id_csv_file"><strong>CSV File:</strong></label><br>
+      <input type="file" id="id_csv_file" name="csv_file" accept=".csv" required style="margin-top: 0.4rem;">
+    </div>
+    <button type="submit" class="default" style="padding: 8px 18px;">Upload &amp; Import</button>
+    <a href="{% url 'admin:products_marketpricereference_changelist' %}" class="button" style="margin-left: 8px;">Cancel</a>
+  </form>
+</div>
+{% endblock %}
+

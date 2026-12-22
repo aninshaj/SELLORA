@@ -1,0 +1,257 @@
+{% extends "products/base.html" %}
+{% load currency_filters %}
+
+{% block title %}Add New Product · SELLORA{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8 col-xl-7">
+    <nav aria-label="breadcrumb" class="sellora-breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'products:dashboard' %}">Dashboard</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'products:product_list' %}">Products</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Add New Product</li>
+      </ol>
+    </nav>
+
+    <div class="mb-4">
+      <h1 class="sellora-page-title">Add New Product</h1>
+      <p class="sellora-page-subtitle">
+        Enter your product details and let intelligent assistance handle the rest.
+      </p>
+    </div>
+
+    <div class="sellora-card p-4 p-md-5">
+      <div class="sellora-helper-note d-flex align-items-start gap-2 mb-4">
+        <svg class="flex-shrink-0 mt-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/>
+        </svg>
+        <span>Leave the description empty to generate it automatically. Leave the price empty to get a reference-based AI suggestion to review and edit before saving.</span>
+      </div>
+
+      {% if pricing_estimate %}
+        <div class="sellora-alert sellora-alert-success mb-4" role="status">
+          <strong>AI Suggested Price: {{ pricing_estimate.suggested_price|inr }}</strong>
+          <span>
+            Based on {{ pricing_estimate.reference_count }} comparable
+            reference{{ pricing_estimate.reference_count|pluralize }}.
+            Review or edit the price before saving.
+          </span>
+        </div>
+      {% endif %}
+
+      {% if form.non_field_errors %}
+        <div class="sellora-alert sellora-alert-danger mb-4">
+          <div>
+            {% for error in form.non_field_errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <form method="post" id="createProductForm" novalidate>
+        {% csrf_token %}
+        {{ form.price_suggestion_token }}
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-7">
+            <label for="{{ form.product_name.id_for_label }}" class="form-label sellora-form-label">
+              {{ form.product_name.label }} <span class="text-danger">*</span>
+            </label>
+            {{ form.product_name }}
+            {% if form.product_name.errors %}
+              <div class="text-danger small mt-1">{{ form.product_name.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-md-5">
+            <label for="{{ form.category.id_for_label }}" class="form-label sellora-form-label">
+              {{ form.category.label }} <span class="text-danger">*</span>
+            </label>
+            {{ form.category }}
+            <datalist id="category-suggestions">
+              {% for cat in suggested_categories %}
+                <option value="{{ cat }}"></option>
+              {% endfor %}
+            </datalist>
+            {% if form.category.errors %}
+              <div class="text-danger small mt-1">{{ form.category.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="{{ form.brand.id_for_label }}" class="form-label sellora-form-label">
+              {{ form.brand.label }}
+            </label>
+            {{ form.brand }}
+            {% if form.brand.errors %}
+              <div class="text-danger small mt-1">{{ form.brand.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+          <div class="col-md-6">
+            <label for="{{ form.model_name.id_for_label }}" class="form-label sellora-form-label">
+              {{ form.model_name.label }}
+            </label>
+            {{ form.model_name }}
+            {% if form.model_name.errors %}
+              <div class="text-danger small mt-1">{{ form.model_name.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="{{ form.specifications.id_for_label }}" class="form-label sellora-form-label">
+            {{ form.specifications.label }}
+          </label>
+          {{ form.specifications }}
+          {% if form.specifications.errors %}
+            <div class="text-danger small mt-1">{{ form.specifications.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label for="{{ form.description.id_for_label }}" class="form-label sellora-form-label mb-0">
+              {{ form.description.label }}
+            </label>
+            <span class="small" style="color: var(--sellora-text-muted);">Optional</span>
+          </div>
+          {{ form.description }}
+          {% if form.description.errors %}
+            <div class="text-danger small mt-1">{{ form.description.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-8">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="{{ form.price.id_for_label }}" class="form-label sellora-form-label mb-0">
+                {{ form.price.label }}
+              </label>
+              <span class="small" style="color: var(--sellora-text-muted);">
+                {% if pricing_estimate %}AI Suggested · Editable{% else %}Optional{% endif %}
+              </span>
+            </div>
+            <div class="input-group">
+              <span class="input-group-text fw-semibold">&#8377;</span>
+              {{ form.price }}
+            </div>
+            {% if form.price.errors %}
+              <div class="text-danger small mt-1">{{ form.price.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-md-2">
+            <label for="{{ form.condition.id_for_label }}" class="form-label sellora-form-label mb-1">
+              {{ form.condition.label }}
+            </label>
+            {{ form.condition }}
+          </div>
+
+          <div class="col-md-2">
+            <label for="{{ form.pricing_strategy.id_for_label }}" class="form-label sellora-form-label mb-1">
+              {{ form.pricing_strategy.label }}
+            </label>
+            {{ form.pricing_strategy }}
+          </div>
+        </div>
+
+        <!-- Progress state (shown on submit) -->
+        <div id="enhancingPanel" class="sellora-loading-panel d-none mb-4" aria-live="polite">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="spinner-border spinner-border-sm" style="color: var(--sellora-teal);" role="status" aria-hidden="true"></span>
+            <span class="fw-semibold" style="color: var(--sellora-navy);">Enhancing your product details...</span>
+          </div>
+          <div class="d-flex flex-column gap-2 ps-4">
+            <div id="stepDesc" class="progress-step d-none">
+              <span class="spinner-grow spinner-grow-sm" style="width: 8px; height: 8px;" aria-hidden="true"></span>
+              <span id="stepDescText">Creating product description</span>
+            </div>
+            <div id="stepPrice" class="progress-step d-none">
+              <span class="spinner-grow spinner-grow-sm" style="width: 8px; height: 8px;" aria-hidden="true"></span>
+              <span id="stepPriceText">Suggesting a fair price in INR</span>
+            </div>
+            <div id="stepSave" class="progress-step d-none">
+              <span class="spinner-grow spinner-grow-sm" style="width: 8px; height: 8px;" aria-hidden="true"></span>
+              <span>Saving your listing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 pt-3 border-top" style="border-color: var(--sellora-border) !important;">
+          <a href="{% url 'products:product_list' %}" class="btn btn-sellora-secondary">
+            Cancel
+          </a>
+          <button type="submit" id="createBtn" class="btn btn-sellora px-4">
+            <span id="createBtnLabel" class="d-inline-flex align-items-center gap-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>{% if pricing_estimate %}Save Product{% else %}Create Product{% endif %}</span>
+            </span>
+            <span id="createBtnBusy" class="d-none d-inline-flex align-items-center gap-2">
+              <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              <span>Please wait...</span>
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    const form = document.getElementById("createProductForm");
+    const submitBtn = document.getElementById("createBtn");
+    const btnLabel = document.getElementById("createBtnLabel");
+    const btnBusy = document.getElementById("createBtnBusy");
+    const panel = document.getElementById("enhancingPanel");
+    const stepDesc = document.getElementById("stepDesc");
+    const stepPrice = document.getElementById("stepPrice");
+    const stepSave = document.getElementById("stepSave");
+    const descField = document.getElementById("{{ form.description.id_for_label }}");
+    const priceField = document.getElementById("{{ form.price.id_for_label }}");
+
+    if (!form || !submitBtn) return;
+
+    form.addEventListener("submit", function () {
+      const needsDesc = !descField || !descField.value.trim();
+      const needsPrice = !priceField || !priceField.value.trim();
+
+      submitBtn.disabled = true;
+      btnLabel.classList.add("d-none");
+      btnBusy.classList.remove("d-none");
+      panel.classList.remove("d-none");
+
+      if (needsDesc) {
+        stepDesc.classList.remove("d-none");
+        stepDesc.classList.add("is-active");
+      }
+      if (needsPrice) {
+        stepPrice.classList.remove("d-none");
+        if (!needsDesc) {
+          stepPrice.classList.add("is-active");
+        }
+      }
+      if (!needsDesc && !needsPrice) {
+        stepSave.classList.remove("d-none");
+        stepSave.classList.add("is-active");
+      } else if (needsDesc && needsPrice) {
+        // Gentle visual cue progressing from description to price while waiting
+        setTimeout(function () {
+          stepDesc.classList.remove("is-active");
+          stepDesc.classList.add("is-done");
+          stepPrice.classList.add("is-active");
+        }, 3200);
+      }
+    });
+  })();
+</script>
+{% endblock %}

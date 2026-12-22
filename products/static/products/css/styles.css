@@ -1,0 +1,691 @@
+/* SELLORA — Design System */
+
+:root {
+  --sellora-teal: #087e75;
+  --sellora-teal-hover: #06675f;
+  --sellora-teal-soft: #e8f5f3;
+  --sellora-teal-border: #bfe3dd;
+  --sellora-navy: #142b3b;
+  --sellora-navy-soft: #eef2f6;
+  --sellora-bg: #f7f9fc;
+  --sellora-surface: #ffffff;
+  --sellora-border: #e5eaf0;
+  --sellora-border-strong: #d3dbe4;
+  --sellora-text: #142b3b;
+  --sellora-text-secondary: #526477;
+  --sellora-text-muted: #7a8a9a;
+  --sellora-green-bg: #ecfdf5;
+  --sellora-green-text: #047857;
+  --sellora-green-border: #c6f0df;
+  --sellora-danger: #c0392b;
+  --sellora-shadow-xs: 0 1px 2px rgba(20, 43, 59, 0.04);
+  --sellora-shadow-sm: 0 2px 6px rgba(20, 43, 59, 0.05), 0 1px 2px rgba(20, 43, 59, 0.03);
+  --sellora-shadow-md: 0 8px 24px rgba(20, 43, 59, 0.08);
+  --sellora-radius-sm: 8px;
+  --sellora-radius-md: 12px;
+  --sellora-radius-lg: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background-color: var(--sellora-bg);
+  color: var(--sellora-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--sellora-navy);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--sellora-teal);
+}
+
+a:hover {
+  color: var(--sellora-teal-hover);
+}
+
+/* Container width refined for SaaS readability */
+.sellora-container {
+  max-width: 1180px;
+}
+
+/* Navigation Bar */
+.sellora-navbar {
+  background-color: var(--sellora-surface);
+  border-bottom: 1px solid var(--sellora-border);
+  min-height: 64px;
+  z-index: 1030;
+}
+
+.sellora-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+  color: var(--sellora-navy);
+}
+
+.sellora-brand:hover {
+  color: var(--sellora-navy);
+}
+
+.sellora-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.sellora-wordmark {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sellora-navy);
+  line-height: 1;
+}
+
+.sellora-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--sellora-text-secondary);
+  text-decoration: none;
+  border-radius: var(--sellora-radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sellora-nav-link:hover {
+  color: var(--sellora-navy);
+  background-color: var(--sellora-navy-soft);
+}
+
+.sellora-nav-link.active {
+  color: var(--sellora-teal);
+  background-color: var(--sellora-teal-soft);
+  font-weight: 600;
+}
+
+.sellora-nav-link svg,
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.btn-sellora {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: var(--sellora-teal);
+  border: 1px solid var(--sellora-teal);
+  color: #ffffff;
+  font-size: 0.89rem;
+  font-weight: 600;
+  padding: 0.54rem 1.05rem;
+  border-radius: var(--sellora-radius-sm);
+  box-shadow: var(--sellora-shadow-xs);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-sellora:hover,
+.btn-sellora:focus {
+  background-color: var(--sellora-teal-hover);
+  border-color: var(--sellora-teal-hover);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(8, 126, 117, 0.22);
+}
+
+.btn-sellora:disabled {
+  background-color: var(--sellora-teal);
+  border-color: var(--sellora-teal);
+  opacity: 0.72;
+  color: #ffffff;
+}
+
+.btn-sellora-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: var(--sellora-surface);
+  border: 1px solid var(--sellora-border-strong);
+  color: var(--sellora-navy);
+  font-size: 0.89rem;
+  font-weight: 500;
+  padding: 0.54rem 1.05rem;
+  border-radius: var(--sellora-radius-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-sellora-secondary:hover,
+.btn-sellora-secondary:focus {
+  background-color: #f8fafc;
+  border-color: #bcc8d4;
+  color: var(--sellora-navy);
+}
+
+.btn-sellora-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: var(--sellora-surface);
+  border: 1px solid #f1c6c2;
+  color: var(--sellora-danger);
+  font-size: 0.89rem;
+  font-weight: 500;
+  padding: 0.54rem 1rem;
+  border-radius: var(--sellora-radius-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-sellora-danger:hover,
+.btn-sellora-danger:focus {
+  background-color: #fdf2f2;
+  border-color: #e6a9a3;
+  color: #9e2a1f;
+}
+
+/* Cards & Panels */
+.sellora-card {
+  background-color: var(--sellora-surface);
+  border: 1px solid var(--sellora-border);
+  border-radius: var(--sellora-radius-lg);
+  box-shadow: var(--sellora-shadow-xs);
+}
+
+.sellora-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sellora-page-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.25rem;
+}
+
+.sellora-page-subtitle {
+  font-size: 0.93rem;
+  color: var(--sellora-text-secondary);
+  margin-bottom: 0;
+}
+
+/* Dashboard Welcome Strip */
+.sellora-welcome {
+  background-color: var(--sellora-surface);
+  border: 1px solid var(--sellora-border);
+  border-radius: var(--sellora-radius-lg);
+  box-shadow: var(--sellora-shadow-xs);
+  padding: 1.65rem 1.85rem;
+}
+
+/* Stat Cards */
+.sellora-stat-card {
+  background-color: var(--sellora-surface);
+  border: 1px solid var(--sellora-border);
+  border-radius: var(--sellora-radius-lg);
+  box-shadow: var(--sellora-shadow-xs);
+  padding: 1.25rem 1.35rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.sellora-stat-card:hover {
+  box-shadow: var(--sellora-shadow-sm);
+  border-color: var(--sellora-border-strong);
+}
+
+.sellora-stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sellora-stat-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.icon-teal {
+  background-color: var(--sellora-teal-soft);
+  color: var(--sellora-teal);
+}
+
+.icon-green {
+  background-color: var(--sellora-green-bg);
+  color: var(--sellora-green-text);
+}
+
+.icon-navy {
+  background-color: var(--sellora-navy-soft);
+  color: var(--sellora-navy);
+}
+
+.sellora-stat-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--sellora-text-secondary);
+  margin-bottom: 0.55rem;
+}
+
+.sellora-stat-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--sellora-navy);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+/* Badges & Labels */
+.badge-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.62rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--sellora-navy);
+  background-color: var(--sellora-navy-soft);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.badge-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--sellora-green-text);
+  background-color: var(--sellora-green-bg);
+  border: 1px solid var(--sellora-green-border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-ai svg {
+  width: 11px;
+  height: 11px;
+}
+
+.badge-manual {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--sellora-text-secondary);
+  background-color: #f3f6f9;
+  border: 1px solid var(--sellora-border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Tables */
+.sellora-table {
+  margin-bottom: 0;
+}
+
+.sellora-table thead th {
+  background-color: #f9fbfd;
+  color: var(--sellora-text-muted);
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  border-bottom: 1px solid var(--sellora-border);
+  padding: 0.8rem 1.15rem;
+  white-space: nowrap;
+}
+
+.sellora-table tbody td {
+  padding: 0.95rem 1.15rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #eef2f6;
+  color: var(--sellora-text);
+  font-size: 0.89rem;
+}
+
+.sellora-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sellora-table tbody tr:hover {
+  background-color: #fafcfe;
+}
+
+.product-link {
+  color: var(--sellora-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.product-link:hover {
+  color: var(--sellora-teal);
+}
+
+.price-text {
+  font-weight: 600;
+  color: var(--sellora-navy);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.description-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.description-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Product Grid Cards */
+.sellora-product-card {
+  background-color: var(--sellora-surface);
+  border: 1px solid var(--sellora-border);
+  border-radius: var(--sellora-radius-lg);
+  padding: 1.35rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--sellora-shadow-xs);
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.sellora-product-card:hover {
+  box-shadow: var(--sellora-shadow-md);
+  border-color: var(--sellora-teal-border);
+}
+
+/* Forms */
+.sellora-form-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--sellora-navy);
+  margin-bottom: 0.4rem;
+}
+
+.form-control,
+.form-select {
+  border-color: var(--sellora-border-strong);
+  border-radius: var(--sellora-radius-sm);
+  font-size: 0.92rem;
+  padding: 0.6rem 0.82rem;
+  color: var(--sellora-navy);
+  background-color: var(--sellora-surface);
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: #96a4b3;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--sellora-teal);
+  box-shadow: 0 0 0 3px rgba(8, 126, 117, 0.12);
+}
+
+.input-group-text {
+  background-color: #f9fbfd;
+  border-color: var(--sellora-border-strong);
+  color: var(--sellora-text-secondary);
+  font-size: 0.9rem;
+  border-radius: var(--sellora-radius-sm);
+}
+
+.sellora-helper-note {
+  background-color: var(--sellora-teal-soft);
+  border: 1px solid var(--sellora-teal-border);
+  color: #0b5d56;
+  border-radius: var(--sellora-radius-md);
+  padding: 0.82rem 1rem;
+  font-size: 0.87rem;
+}
+
+/* Progress / Loading Panel on Add Product */
+.sellora-loading-panel {
+  background-color: #f9fbfd;
+  border: 1px solid var(--sellora-border);
+  border-radius: var(--sellora-radius-md);
+  padding: 1rem 1.15rem;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  color: var(--sellora-text-secondary);
+}
+
+.progress-step.is-active {
+  color: var(--sellora-teal);
+  font-weight: 600;
+}
+
+.progress-step.is-done {
+  color: var(--sellora-green-text);
+  font-weight: 500;
+}
+
+/* Alerts / Toast-style inline banners */
+.sellora-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  border-radius: var(--sellora-radius-md);
+  padding: 0.85rem 1.05rem;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  box-shadow: var(--sellora-shadow-xs);
+}
+
+.sellora-alert-success {
+  background-color: #ecfdf5;
+  border-color: #b7ebd4;
+  color: #065f46;
+}
+
+.sellora-alert-danger {
+  background-color: #fef2f2;
+  border-color: #f8caca;
+  color: #991b1b;
+}
+
+.sellora-alert-info,
+.sellora-alert-warning {
+  background-color: #eff6ff;
+  border-color: #c7ddfb;
+  color: #1e40af;
+}
+
+/* Detail Page Summary Row */
+.sellora-summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  background-color: #f9fbfd;
+  border: 1px solid var(--sellora-border);
+  border-radius: var(--sellora-radius-md);
+}
+
+/* Filter Toolbar */
+.sellora-toolbar {
+  background-color: var(--sellora-surface);
+  border: 1px solid var(--sellora-border);
+  border-radius: var(--sellora-radius-lg);
+  padding: 0.9rem 1rem;
+  box-shadow: var(--sellora-shadow-xs);
+}
+
+.view-toggle .btn {
+  padding: 0.5rem 0.7rem;
+  border-color: var(--sellora-border-strong);
+  color: var(--sellora-text-secondary);
+  background-color: var(--sellora-surface);
+}
+
+.view-toggle .btn.active {
+  background-color: var(--sellora-teal-soft);
+  border-color: var(--sellora-teal-border);
+  color: var(--sellora-teal);
+}
+
+/* Breadcrumb */
+.sellora-breadcrumb {
+  font-size: 0.83rem;
+  margin-bottom: 0.65rem;
+}
+
+.sellora-breadcrumb a {
+  color: var(--sellora-text-muted);
+  text-decoration: none;
+}
+
+.sellora-breadcrumb a:hover {
+  color: var(--sellora-teal);
+}
+
+.sellora-breadcrumb .breadcrumb-item.active {
+  color: var(--sellora-text-secondary);
+}
+
+/* Empty State */
+.sellora-empty {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+}
+
+.sellora-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--sellora-navy-soft);
+  color: var(--sellora-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+/* Action Icon Button */
+.btn-icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.7rem;
+  font-size: 0.81rem;
+  font-weight: 500;
+  border-radius: 7px;
+  border: 1px solid var(--sellora-border-strong);
+  background-color: var(--sellora-surface);
+  color: var(--sellora-navy);
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-icon-action:hover {
+  background-color: #f4f7fb;
+  border-color: #bcc8d4;
+  color: var(--sellora-teal);
+}
+
+.btn-icon-action-danger:hover {
+  background-color: #fef2f2;
+  border-color: #eab5b0;
+  color: var(--sellora-danger);
+}
+
+.btn-icon-action svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Footer */
+.sellora-footer {
+  background-color: var(--sellora-surface);
+  border-top: 1px solid var(--sellora-border);
+  color: var(--sellora-text-muted);
+  font-size: 0.84rem;
+}
+
+/* Modal */
+.sellora-modal .modal-content {
+  border: 1px solid var(--sellora-border);
+  border-radius: 16px;
+  box-shadow: var(--sellora-shadow-md);
+}
+
+/* Mobile refinements */
+@media (max-width: 767.98px) {
+  .sellora-welcome {
+    padding: 1.25rem;
+  }
+
+  .sellora-page-title {
+    font-size: 1.35rem;
+  }
+
+  .sellora-stat-value {
+    font-size: 1.45rem;
+  }
+
+  .sellora-table thead th,
+  .sellora-table tbody td {
+    padding: 0.8rem 0.85rem;
+  }
+}
